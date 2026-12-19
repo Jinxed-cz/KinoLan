@@ -114,6 +114,8 @@ class KinoLanCoreTest {
   fun subtitleSettings_defaultOffAndPersistManualToggle() {
     val defaultSettings = com.example.model.SubtitleSettings()
     assertEquals(false, defaultSettings.enabledByDefault)
+    assertEquals(SubtitleEncoding.UTF_8, defaultSettings.encoding)
+    assertEquals(SubtitleEncoding.UTF_8, SubtitleEncoding.fromCharset("UNKNOWN"))
     assertEquals(com.example.model.SubtitleLanguage.CS, defaultSettings.preferredLanguage)
     assertEquals(true, defaultSettings.autoSearchOnline)
   }

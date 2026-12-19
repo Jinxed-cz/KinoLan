@@ -93,7 +93,7 @@ class PreferencesRepository(private val context: Context) {
             fontSizeSp = prefs[Keys.SUBTITLE_SIZE_SP] ?: 22f,
             encoding =
               SubtitleEncoding.fromCharset(
-                prefs[Keys.SUBTITLE_ENCODING] ?: SubtitleEncoding.WINDOWS_1250.charsetName,
+                prefs[Keys.SUBTITLE_ENCODING] ?: SubtitleEncoding.UTF_8.charsetName,
               ),
             backgroundAlpha = prefs[Keys.SUBTITLE_BG_ALPHA] ?: 0.65f,
             preferredLanguage =

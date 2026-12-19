@@ -23,15 +23,15 @@ enum class AppLanguage(val code: String) {
 }
 
 enum class SubtitleEncoding(val charsetName: String, val labelCs: String, val labelEn: String) {
+  UTF_8("UTF-8", "UTF-8 (Výchozí / Univerzální)", "UTF-8 (Default / Universal)"),
   WINDOWS_1250("windows-1250", "Windows-1250 (Středoevropské)", "Windows-1250 (Central European)"),
-  UTF_8("UTF-8", "UTF-8 (Univerzální)", "UTF-8 (Universal)"),
   ISO_8859_2("ISO-8859-2", "ISO-8859-2 (Latin 2)", "ISO-8859-2 (Latin 2)"),
   WINDOWS_1251("windows-1251", "Windows-1251 (Cyrilice)", "Windows-1251 (Cyrillic)"),
   UTF_16("UTF-16", "UTF-16", "UTF-16");
 
   companion object {
     fun fromCharset(name: String): SubtitleEncoding =
-      entries.firstOrNull { it.charsetName.equals(name, ignoreCase = true) } ?: WINDOWS_1250
+      entries.firstOrNull { it.charsetName.equals(name, ignoreCase = true) } ?: UTF_8
   }
 }
 
@@ -56,7 +56,7 @@ enum class SubtitleLanguage(
 data class SubtitleSettings(
   val enabledByDefault: Boolean = false,
   val fontSizeSp: Float = 22f,
-  val encoding: SubtitleEncoding = SubtitleEncoding.WINDOWS_1250,
+  val encoding: SubtitleEncoding = SubtitleEncoding.UTF_8,
   val backgroundAlpha: Float = 0.65f,
   val preferredLanguage: SubtitleLanguage = SubtitleLanguage.CS,
   val autoSearchOnline: Boolean = true,
