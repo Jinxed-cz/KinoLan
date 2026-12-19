@@ -1,0 +1,6 @@
+{
+  "name": "KinoLAN",
+  "description": "Futuristicky prehravac medii pro Android a Android TV s vyhledavanim Serviio/UPnP serveru, titulky, playlisty a casovacem vypnuti.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
